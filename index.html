@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Culinary Services | Professional Chef</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style id="app-style">
+        :root {
+            --black: #0a0a0a;
+            --gold: #d4af37;
+            --gold-light: #f0e68c;
+            --white: #ffffff;
+            --gray: #333333;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 12px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--gold);
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover::after, .nav-links li a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: var(--gold);
+            font-size: 24px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://cdn.pixabay.com/photo/2017/12/09/08/18/pizza-3007395_1280.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--gold);
+            color: var(--black);
+            border: 2px solid var(--gold);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold);
+            color: var(--black);
+        }
+
+        /* SERVICES SECTION */
+        .services {
+            background-color: #0a0a0a;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .section-title .title-line {
+            height: 3px;
+            width: 70px;
+            background-color: var(--gold);
+            margin: 0 auto;
+        }
+
+        .services-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: rgba(30, 30, 30, 0.8);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            flex: 1 0 300px;
+            max-width: 350px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2);
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            margin-bottom: 20px;
+        }
+
+        /* TRAINING SECTION */
+        .training {
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('https://cdn.pixabay.com/photo/2015/03/26/10/28/restaurant-691397_1280.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .calendar-container {
+            background-color: rgba(30, 30, 30, 0.8);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .calendar-nav button {
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .calendar-table th, .calendar-table td {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .calendar-table th {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .calendar-date {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            margin: 0 auto;
+            transition: var(--transition);
+        }
+
+        .calendar-date:hover:not(.event-date) {
+            background-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .event-date {
+            background-color: var(--gold);
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .training-form {
+            background-color: rgba(30, 30, 30, 0.8);
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-col {
+            flex: 1;
+        }
+
+        /* CONSULTING SECTION */
+        .consulting {
+            background-color: #0a0a0a;
+        }
+
+        .packages {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .package-card {
+            flex: 1 0 300px;
+            max-width: 350px;
+            background-color: rgba(30, 30, 30, 0.8);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .package-popular {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            transform: rotate(45deg);
+            background-color: var(--gold);
+            color: var(--black);
+            padding: 5px 40px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .package-card h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .package-price {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .package-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+
+        /* PORTFOLIO SECTION */
+        .portfolio {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://cdn.pixabay.com/photo/2016/11/18/14/39/beans-1834984_1280.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: transparent;
+            border: 1px solid var(--gold);
+            color: var(--white);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--gold);
+            color: var(--black);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay h4 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+
+        .portfolio-category {
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        /* CATERING SECTION */
+        .catering {
+            background-color: #0a0a0a;
+        }
+
+        .pricing-tiers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 50px;
+            justify-content: center;
+        }
+
+        .pricing-card {
+            flex: 1 0 300px;
+            max-width: 350px;
+            background-color: rgba(30, 30, 30, 0.8);
+            border-radius: 10px;
+            padding: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-header h3 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .pricing-amount {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .pricing-unit {
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .pricing-features li i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        .file-input-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            background-color: rgba(212, 175, 55, 0.2);
+            border: 1px dashed var(--gold);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .file-input-label:hover {
+            background-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .file-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* CONTACT SECTION */
+        .contact {
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('https://cdn.pixabay.com/photo/2017/08/07/07/06/table-2602243_1280.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-info {
+            flex: 1 0 300px;
+        }
+
+        .contact-form-container {
+            flex: 2 0 400px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            color: var(--gold);
+            font-size: 22px;
+            margin-top: 5px;
+        }
+
+        .contact-text h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .contact-text p, .contact-text a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-text a:hover {
+            color: var(--gold);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 18px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--gold);
+            color: var(--black);
+            transform: translateY(-5px);
+        }
+
+        .map-container {
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 40px;
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--black);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 10px;
+            position: relative;
+            border: 1px solid var(--gold);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: var(--white);
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        /* NEWSLETTER */
+        .newsletter {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .newsletter-input {
+            padding: 12px 15px;
+            border-radius: 4px;
+            border: 1px solid var(--gold);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #050505;
+            padding: 60px 0 20px;
+        }
+
+        .footer-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1 0 200px;
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+        }
+
+        /* LOADING SPINNER */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(212, 175, 55, 0.3);
+            border-top: 4px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatAnimation {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--gold);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--gold-light);
+            transform: translateY(-5px);
+        }
+
+        /* Success Message */
+        .success-message {
+            background-color: rgba(40, 167, 69, 0.2);
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        /* Error Message */
+        .error-message {
+            background-color: rgba(220, 53, 69, 0.2);
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 991px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero-signature {
+                font-size: 40px;
+            }
+
+            .section-title h2 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: rgba(10, 10, 10, 0.95);
+                flex-direction: column;
+                gap: 0;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links li a {
+                display: block;
+                padding: 20px 0;
+                font-size: 18px;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-signature {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .back-to-top {
+                right: 20px;
+                bottom: 20px;
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 80%;
+            position: relative;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 80vh;
+            border: 3px solid var(--gold);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 40px;
+            height: 40px;
+            color: var(--white);
+            font-size: 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+        }
+
+        .lightbox-prev, .lightbox-next {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: var(--white);
+            font-size: 24px;
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lightbox-prev:hover, .lightbox-next:hover {
+            background-color: var(--gold);
+            color: var(--black);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-text">Wulis-Kitchen</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#training">Training</a></li>
+                <li><a href="#consulting">Consulting</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#catering">Catering</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-aos="fade-up" data-aos-delay="100">Elevate Your <span class="gold-text">Culinary Journey</span></h1>
+                <div class="hero-signature">Chef-wulis</div>
+                <p data-aos="fade-up" data-aos-delay="300">Expert culinary consulting, professional training, and exquisite catering services tailored to transform your gastronomic vision into reality.</p>
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <a href="#services" class="btn">Explore Services</a>
+                    <a href="#contact" class="btn btn-outline" style="margin-left: 15px;">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>My Services</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="services-container">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Culinary Consulting</h3>
+                    <p>Expert guidance for restaurant development, menu creation, kitchen optimization, and food business growth strategies tailored to your unique vision.</p>
+                    <a href="#consulting" class="btn">Learn More</a>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Professional Training</h3>
+                    <p>Comprehensive culinary training programs for individuals and teams, from basic techniques to advanced cuisine specializations.</p>
+                    <a href="#training" class="btn">Learn More</a>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Exclusive Catering</h3>
+                    <p>Bespoke catering services for private events, corporate functions, and special celebrations with menus crafted to impress your guests.</p>
+                    <a href="#catering" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Section -->
+    <section id="training" class="training">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Culinary Training</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="row" data-aos="fade-up" data-aos-delay="100">
+                <p style="text-align: center; margin-bottom: 30px;">Elevate your culinary skills with our professional training programs designed for all skill levels, from home cooks to professional chefs.</p>
+            </div>
+            <div class="calendar-container" data-aos="fade-up" data-aos-delay="200">
+                <div class="calendar-header">
+                    <h3>Upcoming Workshops</h3>
+                    <div class="calendar-nav">
+                        <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                        <h4 id="currentMonth">June 2025</h4>
+                        <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>Sun</th>
+                            <th>Mon</th>
+                            <th>Tue</th>
+                            <th>Wed</th>
+                            <th>Thu</th>
+                            <th>Fri</th>
+                            <th>Sat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calendarBody">
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td><div class="calendar-date">1</div></td>
+                            <td><div class="calendar-date">2</div></td>
+                            <td><div class="calendar-date event-date" data-event="French Pastry Basics">3</div></td>
+                            <td><div class="calendar-date">4</div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="calendar-date">5</div></td>
+                            <td><div class="calendar-date">6</div></td>
+                            <td><div class="calendar-date">7</div></td>
+                            <td><div class="calendar-date event-date" data-event="Knife Skills Masterclass">8</div></td>
+                            <td><div class="calendar-date">9</div></td>
+                            <td><div class="calendar-date">10</div></td>
+                            <td><div class="calendar-date event-date" data-event="Italian Cuisine Workshop">11</div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="calendar-date">12</div></td>
+                            <td><div class="calendar-date">13</div></td>
+                            <td><div class="calendar-date event-date" data-event="Seafood Specialties">14</div></td>
+                            <td><div class="calendar-date">15</div></td>
+                            <td><div class="calendar-date">16</div></td>
+                            <td><div class="calendar-date event-date" data-event="Plant-Based Cooking">17</div></td>
+                            <td><div class="calendar-date">18</div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="calendar-date">19</div></td>
+                            <td><div class="calendar-date">20</div></td>
+                            <td><div class="calendar-date">21</div></td>
+                            <td><div class="calendar-date event-date" data-event="Dessert Techniques">22</div></td>
+                            <td><div class="calendar-date">23</div></td>
+                            <td><div class="calendar-date">24</div></td>
+                            <td><div class="calendar-date event-date" data-event="Asian Fusion Workshop">25</div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="calendar-date">26</div></td>
+                            <td><div class="calendar-date event-date" data-event="Wine Pairing Essentials">27</div></td>
+                            <td><div class="calendar-date">28</div></td>
+                            <td><div class="calendar-date">29</div></td>
+                            <td><div class="calendar-date">30</div></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="training-form" data-aos="fade-up" data-aos-delay="300">
+                <h3 style="margin-bottom: 20px;">Register for a Workshop</h3>
+                <form id="trainingForm">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="workshop">Workshop</label>
+                                <select id="workshop" class="form-control" required>
+                                    <option value="">Select a Workshop</option>
+                                    <option value="French Pastry Basics">French Pastry Basics - June 3</option>
+                                    <option value="Knife Skills Masterclass">Knife Skills Masterclass - June 8</option>
+                                    <option value="Italian Cuisine Workshop">Italian Cuisine Workshop - June 11</option>
+                                    <option value="Seafood Specialties">Seafood Specialties - June 14</option>
+                                    <option value="Plant-Based Cooking">Plant-Based Cooking - June 17</option>
+                                    <option value="Dessert Techniques">Dessert Techniques - June 22</option>
+                                    <option value="Asian Fusion Workshop">Asian Fusion Workshop - June 25</option>
+                                    <option value="Wine Pairing Essentials">Wine Pairing Essentials - June 27</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">Experience Level</label>
+                        <select id="experience" class="form-control" required>
+                            <option value="">Select Your Level</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                            <option value="Professional">Professional</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Special Requirements or Questions</label>
+                        <textarea id="message" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="success-message" id="trainingSuccess">
+                        Your registration has been submitted successfully. We'll contact you shortly with payment details and confirmation.
+                    </div>
+                    <div class="spinner" id="trainingSpinner"></div>
+                    <button type="submit" class="btn">Register Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consulting Section -->
+    <section id="consulting" class="consulting">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Culinary Consulting</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="row" data-aos="fade-up" data-aos-delay="100">
+                <p style="text-align: center; margin-bottom: 30px;">Strategic culinary consulting services to help food businesses thrive, from concept development to operational excellence.</p>
+            </div>
+            <div class="packages" data-aos="fade-up" data-aos-delay="200">
+                <div class="package-card">
+                    <h3>Starter Package</h3>
+                    <div class="package-price">$1,200</div>
+                    <ul class="package-features">
+                        <li>Menu Assessment</li>
+                        <li>Kitchen Workflow Evaluation</li>
+                        <li>2-Hour Strategy Session</li>
+                        <li>Basic Recommendations Report</li>
+                        <li>1 Follow-up Call</li>
+                    </ul>
+                    <a href="#contact" class="btn">Get Started</a>
+                </div>
+                <div class="package-card">
+                    <div class="package-popular">Popular</div>
+                    <h3>Growth Package</h3>
+                    <div class="package-price">$3,500</div>
+                    <ul class="package-features">
+                        <li>Comprehensive Menu Development</li>
+                        <li>Staff Training Session</li>
+                        <li>Kitchen Optimization Plan</li>
+                        <li>Food Cost Analysis</li>
+                        <li>3 On-site Consultation Days</li>
+                        <li>3 Months of Support</li>
+                    </ul>
+                    <a href="#contact" class="btn">Get Started</a>
+                </div>
+                <div class="package-card">
+                    <h3>Enterprise Package</h3>
+                    <div class="package-price">$7,500+</div>
+                    <ul class="package-features">
+                        <li>Full Restaurant Concept Development</li>
+                        <li>Complete Menu Creation & Testing</li>
+                        <li>Kitchen Design Consultation</li>
+                        <li>Staff Recruitment Assistance</li>
+                        <li>5+ On-site Implementation Days</li>
+                        <li>6 Months of Ongoing Support</li>
+                        <li>Marketing Strategy Collaboration</li>
+                    </ul>
+                    <a href="#contact" class="btn">Get Started</a>
+                </div>
+            </div>
+            <div class="training-form" data-aos="fade-up" data-aos-delay="300">
+                <h3 style="margin-bottom: 20px;">Book a Consultation</h3>
+                <form id="consultingForm">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="consName">Name</label>
+                                <input type="text" id="consName" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="consEmail">Email Address</label>
+                                <input type="email" id="consEmail" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="consPhone">Phone Number</label>
+                                <input type="tel" id="consPhone" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="businessType">Business Type</label>
+                                <select id="businessType" class="form-control" required>
+                                    <option value="">Select Business Type</option>
+                                    <option value="Restaurant">Restaurant</option>
+                                    <option value="Cafe">Cafe</option>
+                                    <option value="Catering">Catering Business</option>
+                                    <option value="Food Truck">Food Truck</option>
+                                    <option value="Bakery">Bakery</option>
+                                    <option value="Home Business">Home-Based Food Business</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="package">Consulting Package</label>
+                        <select id="package" class="form-control" required>
+                            <option value="">Select Package</option>
+                            <option value="Starter">Starter Package ($1,200)</option>
+                            <option value="Growth">Growth Package ($3,500)</option>
+                            <option value="Enterprise">Enterprise Package ($7,500+)</option>
+                            <option value="Custom">Custom Package (Let's Discuss)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="consultingMessage">Tell us about your business and goals</label>
+                        <textarea id="consultingMessage" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Contact Date</label>
+                        <div class="form-row">
+                            <div class="form-col">
+                                <input type="date" id="contactDate" class="form-control">
+                            </div>
+                            <div class="form-col">
+                                <select id="contactTime" class="form-control">
+                                    <option value="">Select Time</option>
+                                    <option value="Morning">Morning (9AM - 12PM)</option>
+                                    <option value="Afternoon">Afternoon (1PM - 5PM)</option>
+                                    <option value="Evening">Evening (6PM - 8PM)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="success-message" id="consultingSuccess">
+                        Thank you for your interest! We'll review your information and contact you soon to schedule your consultation.
+                    </div>
+                    <div class="spinner" id="consultingSpinner"></div>
+                    <button type="submit" class="btn">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Culinary Portfolio</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="portfolio-filters" data-aos="fade-up" data-aos-delay="100">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="dishes">Signature Dishes</button>
+                <button class="filter-btn" data-filter="events">Events</button>
+                <button class="filter-btn" data-filter="training">Training</button>
+            </div>
+            <div class="portfolio-grid" data-aos="fade-up" data-aos-delay="200">
+                <div class="portfolio-item" data-category="dishes">
+                    <img src="https://cdn.pixabay.com/photo/2016/03/05/19/02/hamburger-1238246_1280.jpg" alt="Gourmet Burger" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Gourmet Burger</h4>
+                        <span class="portfolio-category">Signature Dishes</span>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="events">
+                    <img src="https://cdn.pixabay.com/photo/2016/03/27/21/34/restaurant-1284351_1280.jpg" alt="Corporate Event" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Corporate Event</h4>
+                        <span class="portfolio-category">Events</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="training">
+                    <img src="./0209a846-4602-40a5-8706-94b9ed034bba.jpeg" alt="Cooking Class" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Cooking Class</h4>
+                        <span class="portfolio-category">Training</span>
+                    </div>
+                </div>
+                     
+                     <div class="portfolio-item" data-category="training">
+                    <img src="./WhatsApp Image 2025-09-23 at 8.45.01 AM (1).jpeg" alt="Cooking Class" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Cooking Class</h4>
+                        <span class="portfolio-category">Training</span>
+                    </div>
+                </div> 
+
+                <div class="portfolio-item" data-category="dishes">
+                    <img src="https://cdn.pixabay.com/photo/2018/05/01/18/21/eclair-3366430_1280.jpg" alt="Gourmet Desserts" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Gourmet Desserts</h4>
+                        <span class="portfolio-category">Signature Dishes</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="dishes">
+                    <img src="./FOOD-3.jpeg" alt="Gourmet Desserts" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Gourmet Desserts</h4>
+                        <span class="portfolio-category">Signature Dishes</span>
+                    </div>
+                </div>
+
+                   <div class="portfolio-item" data-category="dishes">
+                    <img src="./FOOD-4.jpeg" alt="Gourmet Desserts" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Gourmet Desserts</h4>
+                        <span class="portfolio-category">Signature Dishes</span>
+                    </div>
+                   </div>
+                     
+                      <div class="portfolio-item" data-category="dishes">
+                    <img src="./FOOD-2.jpeg" alt="Gourmet Desserts" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Gourmet Desserts</h4>
+                        <span class="portfolio-category">Signature Dishes</span>
+                    </div>
+                      </div>
+
+                      <div class="portfolio-item" data-category="dishes">
+                    <img src="./FOOD-1.jpeg" alt="Gourmet Desserts" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Gourmet Desserts</h4>
+                        <span class="portfolio-category">Signature Dishes</span>
+                    </div>
+                      </div>
+
+                <div class="portfolio-item" data-category="events">
+                    <img src="https://cdn.pixabay.com/photo/2017/08/03/13/30/people-2576336_1280.jpg" alt="Wedding Catering" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Wedding Catering</h4>
+                        <span class="portfolio-category">Events</span>
+                    </div>
+                </div>
+                     
+                     <div class="portfolio-item" data-category="events">
+                    <img src="./PPK.jpeg" alt="Wedding Catering" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Wedding Catering</h4>
+                        <span class="portfolio-category">Events</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="training">
+                    <img src="https://cdn.pixabay.com/photo/2017/01/30/13/49/pancakes-2020863_1280.jpg" alt="Baking Workshop" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Baking Workshop</h4>
+                        <span class="portfolio-category">Training</span>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="dishes">
+                    <img src="https://cdn.pixabay.com/photo/2016/03/27/22/38/cake-1284548_1280.jpg" alt="Wedding Cake" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>Wedding Cake</h4>
+                        <span class="portfolio-category">Signature Dishes</span>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="events">
+                    <img src="https://cdn.pixabay.com/photo/2015/12/08/00/26/food-1081707_1280.jpg" alt="VIP Dinner" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h4>VIP Dinner</h4>
+                        <span class="portfolio-category">Events</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catering Section -->
+    <section id="catering" class="catering">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Exclusive Catering</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="row" data-aos="fade-up" data-aos-delay="100">
+                <p style="text-align: center; margin-bottom: 30px;">From intimate gatherings to grand celebrations, our bespoke catering services are designed to create unforgettable culinary experiences.</p>
+            </div>
+            <div class="pricing-tiers" data-aos="fade-up" data-aos-delay="200">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Silver</h3>
+                        <div class="pricing-amount">$45<span class="pricing-unit">/person</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 3-Course Plated Menu</li>
+                        <li><i class="fas fa-check"></i> Standard Beverage Service</li>
+                        <li><i class="fas fa-check"></i> Professional Service Staff</li>
+                        <li><i class="fas fa-check"></i> Basic Table Settings</li>
+                        <li><i class="fas fa-check"></i> 4-Hour Service</li>
+                    </ul>
+                    <a href="#contact" class="btn">Request Quote</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Gold</h3>
+                        <div class="pricing-amount">$75<span class="pricing-unit">/person</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 4-Course Gourmet Menu</li>
+                        <li><i class="fas fa-check"></i> Premium Beverage Package</li>
+                        <li><i class="fas fa-check"></i> Professional Service Staff</li>
+                        <li><i class="fas fa-check"></i> Elegant Table Settings</li>
+                        <li><i class="fas fa-check"></i> 5-Hour Service</li>
+                        <li><i class="fas fa-check"></i> Champagne Toast</li>
+                    </ul>
+                    <a href="#contact" class="btn">Request Quote</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Platinum</h3>
+                        <div class="pricing-amount">$120<span class="pricing-unit">/person</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 6-Course Luxury Menu</li>
+                        <li><i class="fas fa-check"></i> Top-Shelf Beverage Package</li>
+                        <li><i class="fas fa-check"></i> VIP Service Staff</li>
+                        <li><i class="fas fa-check"></i> Luxury Table Settings</li>
+                        <li><i class="fas fa-check"></i> 6-Hour Service</li>
+                        <li><i class="fas fa-check"></i> Champagne Reception</li>
+                        <li><i class="fas fa-check"></i> Custom Menu Consultation</li>
+                        <li><i class="fas fa-check"></i> Personalized Chef Interaction</li>
+                    </ul>
+                    <a href="#contact" class="btn">Request Quote</a>
+                </div>
+            </div>
+            <div class="training-form" data-aos="fade-up" data-aos-delay="300">
+                <h3 style="margin-bottom: 20px;">Request a Catering Quote</h3>
+                <form id="cateringForm">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="catName">Name</label>
+                                <input type="text" id="catName" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="catEmail">Email Address</label>
+                                <input type="email" id="catEmail" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="catPhone">Phone Number</label>
+                                <input type="tel" id="catPhone" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="eventType">Event Type</label>
+                                <select id="eventType" class="form-control" required>
+                                    <option value="">Select Event Type</option>
+                                    <option value="Wedding">Wedding</option>
+                                    <option value="Corporate">Corporate Event</option>
+                                    <option value="Birthday">Birthday Party</option>
+                                    <option value="Anniversary">Anniversary</option>
+                                    <option value="Graduation">Graduation</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="eventDate">Event Date</label>
+                                <input type="date" id="eventDate" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="guestCount">Number of Guests</label>
+                                <input type="number" id="guestCount" class="form-control" min="10" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="package">Preferred Package</label>
+                        <select id="package" class="form-control" required>
+                            <option value="">Select Package</option>
+                            <option value="Silver">Silver ($45/person)</option>
+                            <option value="Gold">Gold ($75/person)</option>
+                            <option value="Platinum">Platinum ($120/person)</option>
+                            <option value="Custom">Custom (Please describe below)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="venue">Venue Location</label>
+                        <input type="text" id="venue" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dietary">Dietary Requirements or Special Requests</label>
+                        <textarea id="dietary" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="fileUpload">Upload Event Details (optional)</label>
+                        <div class="file-input-container">
+                            <label class="file-input-label">
+                                <i class="fas fa-cloud-upload-alt"></i> Choose File or Enter URL
+                            </label>
+                            <input type="file" id="fileUpload" class="file-input">
+                        </div>
+                        <input type="text" placeholder="Or enter document URL" class="form-control" style="margin-top: 10px;">
+                    </div>
+                    <div class="success-message" id="cateringSuccess">
+                        Thank you for your catering inquiry! We'll prepare a custom quote and contact you within 24 hours.
+                    </div>
+                    <div class="spinner" id="cateringSpinner"></div>
+                    <button type="submit" class="btn">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Get In Touch</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Location</h4>
+                            <p>14 Ase Street,jakande Estate,Isolo,Lagos</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Phone</h4>
+                            <p><a href="tel:+12345678900">(234) 08035992668</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:chef@eliteculinary.com">anwuliogbonnaya@yahoo.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Office Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="social-icons">
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <!-- <div class="map-container" data-aos="fade-up" data-aos-delay="200">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1623492345678!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div> -->
+                </div>
+                 
+                <div class="contact-form-container" data-aos="fade-up" data-aos-delay="300">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Full Name</label>
+                            <input type="text" id="contactName" class="form-control" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="contactEmail">Email Address</label>
+                                    <input type="email" id="contactEmail" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="contactPhone">Phone Number</label>
+                                    <input type="tel" id="contactPhone" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" class="form-control" rows="5" required></textarea>
+                        </div>
+                        <div class="success-message" id="contactSuccess">
+                            Thank you for your message! We'll get back to you as soon as possible.
+                        </div>
+                        <div class="error-message" id="contactError">
+                            There was an error sending your message. Please try again later.
+                        </div>
+                        <div class="spinner" id="contactSpinner"></div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <h4>Wulis-Kitchen</h4>
+                    <p>Elevating culinary experiences through expert consulting, professional training, and exclusive catering services.</p>
+                    <div class="social-icons" style="margin-top: 20px;">
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="javascript:void(0)" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#training">Training</a></li>
+                        <li><a href="#consulting">Consulting</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#catering">Catering</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#consulting">Restaurant Consulting</a></li>
+                        <li><a href="#training">Culinary Workshops</a></li>
+                        <li><a href="#training">Private Cooking Classes</a></li>
+                        <li><a href="#catering">Event Catering</a></li>
+                        <li><a href="#consulting">Menu Development</a></li>
+                        <li><a href="#consulting">Food Business Growth</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to our newsletter for culinary tips, event updates, and exclusive recipes.</p>
+                    <form class="newsletter">
+                        <input type="email" class="newsletter-input" placeholder="Your Email Address" required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Wulis-Kitchen Services. All Rights Reserved. Designed by Chef-wulis Laurent.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- Newsletter Modal -->
+    <div class="modal" id="newsletterModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal"><i class="fas fa-times"></i></button>
+            <h2 class="modal-title">Join Our Culinary Community</h2>
+            <p style="margin-bottom: 20px;">Subscribe to receive exclusive recipes, cooking tips, and event invitations directly in your inbox.</p>
+            <form class="newsletter">
+                <input type="text" class="newsletter-input" placeholder="Full Name" style="margin-bottom: 15px;" required>
+                <input type="email" class="newsletter-input" placeholder="Email Address" style="margin-bottom: 15px;" required>
+                <button type="submit" class="btn">Subscribe Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+            <img src="" alt="Portfolio Image" class="lightbox-image" id="lightboxImage">
+            <div class="lightbox-nav">
+                <button class="lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
+                <button class="lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script id="app-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize AOS
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                mirror: false
+            });
+
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                // Back to Top Button
+                const backToTopButton = document.getElementById('backToTop');
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.add('show');
+                } else {
+                    backToTopButton.classList.remove('show');
+                }
+            });
+
+            // Mobile Menu Toggle
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            
+            hamburger.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                hamburger.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+
+            // Close mobile menu when a link is clicked
+            const navItems = document.querySelectorAll('.nav-links li a');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                    hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+
+            // Active nav item based on scroll position
+            const sections = document.querySelectorAll('section');
+            window.addEventListener('scroll', function() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href').substring(1) === current) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // Calendar Functionality
+            const prevMonth = document.getElementById('prevMonth');
+            const nextMonth = document.getElementById('nextMonth');
+            const currentMonthElement = document.getElementById('currentMonth');
+
+            let currentDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();
+
+            prevMonth.addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                updateCalendar();
+            });
+
+            nextMonth.addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                updateCalendar();
+            });
+
+            function updateCalendar() {
+                const months = [
+                    'January', 'February', 'March', 'April', 'May', 'June', 
+                    'July', 'August', 'September', 'October', 'November', 'December'
+                ];
+                
+                currentMonthElement.textContent = `${months[currentMonth]} ${currentYear}`;
+            }
+
+            // Portfolio Filtering
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    portfolioItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 100);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+
+            // Lightbox Functionality
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxClose = document.getElementById('lightboxClose');
+            const lightboxPrev = document.getElementById('lightboxPrev');
+            const lightboxNext = document.getElementById('lightboxNext');
+            let currentImageIndex = 0;
+            let portfolioImages = [];
+
+            portfolioItems.forEach((item, index) => {
+                const image = item.querySelector('img');
+                portfolioImages.push(image.src);
+
+                item.addEventListener('click', function() {
+                    lightbox.classList.add('show');
+                    lightboxImage.src = image.src;
+                    currentImageIndex = index;
+                });
+            });
+
+            lightboxClose.addEventListener('click', function() {
+                lightbox.classList.remove('show');
+            });
+
+            lightboxPrev.addEventListener('click', function() {
+                currentImageIndex--;
+                if (currentImageIndex < 0) {
+                    currentImageIndex = portfolioImages.length - 1;
+                }
+                lightboxImage.src = portfolioImages[currentImageIndex];
+            });
+
+            lightboxNext.addEventListener('click', function() {
+                currentImageIndex++;
+                if (currentImageIndex >= portfolioImages.length) {
+                    currentImageIndex = 0;
+                }
+                lightboxImage.src = portfolioImages[currentImageIndex];
+            });
+
+            // Form Submissions with Loading Spinners
+            const trainingForm = document.getElementById('trainingForm');
+            const trainingSpinner = document.getElementById('trainingSpinner');
+            const trainingSuccess = document.getElementById('trainingSuccess');
+
+            trainingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                trainingSpinner.style.display = 'block';
+                
+                // Simulate API call
+                setTimeout(() => {
+                    trainingSpinner.style.display = 'none';
+                    trainingSuccess.style.display = 'block';
+                    trainingForm.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        trainingSuccess.style.display = 'none';
+                    }, 5000);
+                }, 1500);
+            });
+
+            const consultingForm = document.getElementById('consultingForm');
+            const consultingSpinner = document.getElementById('consultingSpinner');
+            const consultingSuccess = document.getElementById('consultingSuccess');
+
+            consultingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                consultingSpinner.style.display = 'block';
+                
+                // Simulate API call
+                setTimeout(() => {
+                    consultingSpinner.style.display = 'none';
+                    consultingSuccess.style.display = 'block';
+                    consultingForm.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        consultingSuccess.style.display = 'none';
+                    }, 5000);
+                }, 1500);
+            });
+
+            const cateringForm = document.getElementById('cateringForm');
+            const cateringSpinner = document.getElementById('cateringSpinner');
+            const cateringSuccess = document.getElementById('cateringSuccess');
+
+            cateringForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                cateringSpinner.style.display = 'block';
+                
+                // Simulate API call
+                setTimeout(() => {
+                    cateringSpinner.style.display = 'none';
+                    cateringSuccess.style.display = 'block';
+                    cateringForm.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        cateringSuccess.style.display = 'none';
+                    }, 5000);
+                }, 1500);
+            });
+
+            const contactForm = document.getElementById('contactForm');
+            const contactSpinner = document.getElementById('contactSpinner');
+            const contactSuccess = document.getElementById('contactSuccess');
+            const contactError = document.getElementById('contactError');
+
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                contactSpinner.style.display = 'block';
+                
+                // Simulate API call
+                setTimeout(() => {
+                    contactSpinner.style.display = 'none';
+                    contactSuccess.style.display = 'block';
+                    contactForm.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        contactSuccess.style.display = 'none';
+                    }, 5000);
+                }, 1500);
+            });
+
+            // Newsletter Modal
+            const newsletterModal = document.getElementById('newsletterModal');
+            const closeModal = document.getElementById('closeModal');
+
+            // Show newsletter modal after 5 seconds
+            setTimeout(() => {
+                newsletterModal.classList.add('show');
+            }, 5000);
+
+            closeModal.addEventListener('click', function() {
+                newsletterModal.classList.remove('show');
+            });
+
+            // Calendar Event Dates
+            const eventDates = document.querySelectorAll('.event-date');
+            eventDates.forEach(date => {
+                date.addEventListener('click', function() {
+                    const eventName = this.getAttribute('data-event');
+                    alert(`Event: ${eventName}\nClick 'Register Now' below to secure your spot!`);
+                });
+            });
+
+            // File Upload Preview (simplified)
+            const fileUpload = document.getElementById('fileUpload');
+            fileUpload.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    alert(`File selected: ${this.files[0].name}`);
+                }
+            });
+
+            // Newsletter Subscription
+            const newsletterForms = document.querySelectorAll('form.newsletter');
+            newsletterForms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for subscribing to our newsletter!');
+                    form.reset();
+                    if (newsletterModal.classList.contains('show')) {
+                        newsletterModal.classList.remove('show');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
